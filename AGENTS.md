@@ -184,7 +184,7 @@ My Python code Repository\                 ← 仓库根（GitHub: Python-code-R
 | 项目 | 值 |
 |---|---|
 | Python | **3.14.7**，`D:\Python\python.exe` |
-| 已装第三方库 | `pygame-ce 2.5.8`、`requests 2.34.2`、`moviepy 1.0.3`、`DrissionPage 4.1.1.4`、`numpy 2.5.4`、`openpyxl 3.1.5`（**没有 pandas，要用得装**） |
+| 已装第三方库 | `pygame-ce 2.5.8`、`requests 2.34.2`、`moviepy 1.0.3`（+ imageio / imageio-ffmpeg / numpy / pillow / tqdm / proglog / decorator）、`beautifulsoup4 4.15.0`（**没有 pandas / lxml / openpyxl，要用时问一句再装**；DrissionPage、mutagen、openpyxl、cryptography、pywin32 都已按我的要求彻底删除，别再装回来） |
 | 编辑器 | VSCode |
 | Git | 关联 GitHub（`Python-code-Repository`），`main` 分支，会自己 commit/push |
 | DSH | Web 版，`http://127.0.0.1:3080` |
