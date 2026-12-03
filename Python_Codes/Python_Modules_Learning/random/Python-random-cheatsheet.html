@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python random 随机数速查表</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;max-width:1080px;padding:28px 4vw 64px;background:#f6f8f4;color:#203e37;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}h1{font-size:clamp(28px,5vw,44px);margin:0}a{color:#126451}nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-block:1px solid #bbcdc0;padding:14px 0}section{margin-top:38px}small{color:#52695f}h2{margin:0 0 10px}article{display:grid;grid-template-columns:1.1fr 2.5fr 3fr;gap:18px;align-items:center;background:white;padding:13px;border-bottom:1px solid #d9e3d9}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#134c78}code,b{overflow-wrap:anywhere}footer{margin-top:30px}@media(max-width:760px){article{grid-template-columns:1fr;gap:5px}}@media print{nav{display:none}article{break-inside:avoid}}</style>
+<main><header><small>Python 3.14 · 标准库</small><h1>random 随机数速查表</h1><p>所有示例先运行 <code>import random</code>。每行独立阅读：x、y、z 表示你已有的元素，m、n 等参数按该行说明代入。先掌握前两节，做调试或概率模拟时再查后面三节。</p></header>
+<nav aria-label="目录"><a href="#s0">随机取数与单选</a><a href="#s1">多次抽取与洗牌</a><a href="#s2">重现一次随机过程</a><a href="#s3">概率分布与模拟</a><a href="#s4">位、字节与系统随机源</a></nav>
+<section id="s0"><small>常用起步</small><h2>随机取数与单选</h2><article><b>randint</b><pre><code>random.randint(m, n)</code></pre><span>m、n 是整数，m ≤ n。结果可以等于 m，也可以等于 n。</span></article>
+<article><b>choice</b><pre><code>random.choice([x, y, z])</code></pre><span>x、y、z 是候选元素。从三个位置中等概率抽一个，直接返回该元素。序列不能为空。</span></article>
+<article><b>random</b><pre><code>random.random() &lt; p</code></pre><span>random() 本身无需参数，返回 [0.0, 1.0) 内的浮点数。与概率 p 比较后得到布尔值，p 在 0～1 之间。</span></article>
+<article><b>randrange</b><pre><code>random.randrange(m, n, step)</code></pre><span>从 range(m, n, step) 中抽一个整数，排除终点 n。step 是非零整数步长，范围中至少要有一个数。</span></article>
+<article><b>uniform</b><pre><code>random.uniform(m, n)</code></pre><span>m、n 是两个端点，返回其间均匀分布的浮点数。由于舍入，结果有可能等于 n。</span></article></section>
+<section id="s1"><small>常用进阶</small><h2>多次抽取与洗牌</h2><article><b>sample</b><pre><code>random.sample([x, y, z], k=n)</code></pre><span>n 是抽取数量，这里是 0～3 的整数。返回新列表，同一位置最多抽一次；如果元素本身同值，结果中仍可出现相同值。</span></article>
+<article><b>shuffle</b><pre><code>items = [x, y, z]
+random.shuffle(items)</code></pre><span>直接打乱 items，可能碰巧保持原顺序。函数返回 None，要看结果就查看 items。</span></article>
+<article><b>choices</b><pre><code>random.choices([x, y, z],
+    weights=[a, b, c], k=n)</code></pre><span>有放回地抽 n 次，返回列表。a、b、c 依次是三个位置的非负有限权重，总和须大于零；单次抽中第一个位置的概率为 a / (a + b + c)。</span></article>
+<details open><summary><strong>choices 的相对权重与累计权重</strong></summary>
+<p>把总权重想成一条纸带，每个元素占一段。<code>weights</code> 写每一段的长度，<code>cum_weights</code> 写从起点量到每一段右端的距离。</p>
+<pre><code>random.choices([x, y, z], weights=[a, b, c], k=n)
+random.choices([x, y, z], cum_weights=[a, a+b, a+b+c], k=n)</code></pre>
+<p>两行的抽取概率相同。每次调用可选其中一个参数；两者都省略时，各位置等概率。权重列表的长度应与候选序列相同。</p>
+<table cellpadding="6"><caption>以春、江、月为例</caption><thead><tr><th scope="col">读法</th><th scope="col">春</th><th scope="col">江</th><th scope="col">月</th></tr></thead><tbody>
+<tr><th scope="row">各自占几份</th><td>1</td><td>1</td><td>2</td></tr>
+<tr><th scope="row">累计到第几份</th><td>1</td><td>2</td><td>4</td></tr>
+<tr><th scope="row">每次抽中概率</th><td>1/4</td><td>1/4</td><td>2/4</td></tr>
+</tbody></table>
+<p><strong>容易混淆的写法</strong>　如果填 <code>cum_weights=[1, 1, 2]</code>，相邻端点相减得到各段长度 <code>[1, 0, 1]</code>，“江”的概率就是零。累计值可以持平，必须保持非递减，最后的总权重须为正且有限。</p>
+</details></section>
+<section id="s2"><small>调试时查</small><h2>重现一次随机过程</h2><article><b>seed</b><pre><code>random.seed(s)
+random.randint(m, n)</code></pre><span>s 是种子，可用整数。同一版本下，重新设置同一种子并重复相同调用顺序，可以重现结果。</span></article>
+<article><b>Random</b><pre><code>rng = random.Random(s)
+rng.choice([x, y, z])</code></pre><span>s 是种子。rng 有独立的随机状态，调用模块级函数不会推进它的状态。</span></article>
+<article><b>getstate / setstate</b><pre><code>state = random.getstate()
+x = random.random()
+random.setstate(state)
+assert random.random() == x</code></pre><span>state 保存生成器的当前位置；恢复后，下一次调用会再次得到 x。</span></article></section>
+<section id="s3"><small>按需进阶</small><h2>概率分布与模拟</h2><article><b>gauss / normalvariate</b><pre><code>random.gauss(m, s)
+random.normalvariate(m, s)</code></pre><span>m 是均值，s 是标准差（这里取正数）。两种函数都按正态分布取值，结果没有固定上下界。</span></article>
+<article><b>triangular</b><pre><code>random.triangular(m, n, x)</code></pre><span>m 为下界，n 为上界，x 为峰值位置，满足 m ≤ x ≤ n。</span></article>
+<article><b>binomialvariate</b><pre><code>random.binomialvariate(n, p)</code></pre><span>n 为非负整数，p 为 0～1 的成功概率。返回 n 次独立尝试中的成功次数。Python 3.12 起提供。</span></article>
+<article><b>expovariate</b><pre><code>random.expovariate(r)</code></pre><span>模拟等待时间时，r 是正的平均发生率，平均等待时间为 1 / r。</span></article>
+<article><b>lognormvariate</b><pre><code>random.lognormvariate(m, s)</code></pre><span>结果取自然对数后服从正态分布，m 和 s 是对数值的均值和标准差，s 为正数。</span></article>
+<article><b>betavariate</b><pre><code>random.betavariate(a, b)</code></pre><span>a、b 为正的形状参数，控制 0～1 之间取值的分布形状。</span></article>
+<article><b>gammavariate</b><pre><code>random.gammavariate(a, b)</code></pre><span>a 为形状参数，b 为尺度参数，两者均为正数。</span></article>
+<article><b>paretovariate</b><pre><code>random.paretovariate(a)</code></pre><span>a 是正的形状参数，控制长尾的形状。</span></article>
+<article><b>weibullvariate</b><pre><code>random.weibullvariate(a, b)</code></pre><span>a 是尺度，b 是形状，常用于寿命模拟；这里两者均取正数。</span></article>
+<article><b>vonmisesvariate</b><pre><code>random.vonmisesvariate(m, k)</code></pre><span>m 是中心方向（弧度），k 是非负集中参数。k 越大，取值越集中在 m 附近。</span></article></section>
+<section id="s4"><small>偶尔用到</small><h2>位、字节与系统随机源</h2><article><b>getrandbits</b><pre><code>random.getrandbits(n)</code></pre><span>n 是非负整数。生成 n 个随机位组成的整数，取值从 0 到 2**n - 1。</span></article>
+<article><b>randbytes</b><pre><code>random.randbytes(n)</code></pre><span>n 是字节数，返回长度为 n 的 bytes。适合测试数据，生成安全令牌请用 secrets。</span></article>
+<article><b>SystemRandom</b><pre><code>rng = random.SystemRandom()
+rng.randrange(n)</code></pre><span>rng 使用系统随机源。n 是正整数，此处返回 0 到 n - 1 之间的整数。</span></article></section>
+<footer><a href="https://docs.python.org/zh-cn/3.14/library/random.html">Python 3.14 官方中文文档 ↗</a> · <a href="#">回到目录 ↑</a></footer></main></html>

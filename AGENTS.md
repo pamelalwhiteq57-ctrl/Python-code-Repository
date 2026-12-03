@@ -65,7 +65,9 @@
 | **pygame 游戏** | `G_01_Runner`：完整小游戏（OOP 重构、二段跳、不同障碍速度、打包思路） | ✅ 第一个项目完成 |
 | **100 题练习** | `Python_Codes\Python_Practice_codes\100_Python_exercises\`：**Q1~Q34、Q37~Q51 已完成（49 题）**，5 题暂搁（Q24/28/33/35/36） | ✅ 进行中（近一半） |
 | **爬虫** | `C_01_Crawl_Bilibili.py`：抓 B 站视频流 + 音频流（带 `deadline` 签名的临时地址），用 `moviepy` 合并成完整 mp4 | ✅ **第一个爬虫跑通** |
-| **正则** | `re` 基础：`\d` 等字符类 + `findall` | 🔄 刚入门 |
+| **正则表达式** | **2026-12-02 自己学完并掌握**（不是刚入门）：字符类 `\d \w \s \D \W \S .`、量词 `+ * ? {n}`、`findall`/`search`/`match` 的区别与返回形状、分组与命名组 `(?P<x>)`、反向引用 `\1`/`(?P=x)`、`\b` 边界、贪婪 vs 非贪婪、`(?=)`/`(?!)`/`(?<=)`/`(?<!)` | ✅ **已完成**（跟 GPT 学透，细节不用再讲） |
+| **`random` 模块** | 2026-12-02：**除"分布相关"的函数外，其余函数都知道作用**（`random()`/`randint`/`randrange`/`choice`/`choices`/`shuffle`/`sample`/`uniform`/`seed`/`randbytes` 这些）；**还没学**：`gauss`/`normalvariate`/`triangular`/`betavariate`/`expovariate`/`lognormvariate`/`paretovariate`/`vonmisesvariate`/`gammavariate`/`weibullvariate` | ✅ **知道作用**（分布类未学，别当已会） |
+| **`math` 模块** | 2026-12-02：**常用函数已掌握**（`sqrt`、`pi`、`floor`/`ceil`、`fabs`、`pow`、`log` 这类） | ✅ **已掌握常用几个** |
 
 > **✅ 结论：Python 基础课 `L_01` ~ `L_83` 已全部学完**（2026-11 月中旬收尾）。
 > 但有 5 个文件还是空的 / 只开了个头，属于"待补"，**不影响"已学完"这个结论**。
@@ -85,7 +87,7 @@
 
 - **继续 100 题**（Q52 起；暂搁的 5 题里，**Q33 想用手算版**做掉——闰年判断 + 每月天数，不依赖 `datetime`）
 - **数据结构**（正好是大一下课程）：复杂度 → 栈/队列 → 链表 → 树；排序已手写**选择/插入/归并**
-- **正则表达式**：字符类 → 重复 `+ * ? {n}` → 分组 → 提取实战
+- **turtle 绘图**（配 **计算机二级 Python** 备考）：**2026-12-02 开始**，已画出正方形（`forward` + `left` + 循环）；后面按台阶走：坐标与抬笔（`goto`/`penup`/`pendown`）→ `circle` → 颜色与填充 → `Screen` 设置
 - **数据分析**（为接单准备）：Excel 基础 → `pandas`
 - **C 语言**：**2026-11-16 已开始**（不是下学期），独立仓库 `D:\Desktop\Code\C_Code_Repository`（GCC 16.2.0 / 标准 c17），规则见那个仓库的 `AGENTS.md`；**已学到 `L_11`**（ASCII、`\0`、转义字符、语句、数据类型、`sizeof`、signed/unsigned、`scanf`），下一课 `L_12` 变量与运算符
 - **Python 基础收尾**：上面「待补」那 5 个空文件，有空补掉（不急）
@@ -225,4 +227,4 @@ My Python code Repository\                 ← 仓库根（GitHub: Python-code-R
 
 ---
 
-*最后更新：2026-11-22 —— **Python 基础课 L_01~L_83 已全部学完**（5 个空文件待补）；100 题做到 Q51（49 题过，5 题暂搁）；爬虫 C_01 跑通（QQ 音乐那条已放弃）；正则刚入门；**C 语言已学到 `L_11`**（独立仓库 `C_Code_Repository`）*
+*最后更新：2026-12-02 —— **Python 基础课 L_01~L_83 已全部学完**（5 个空文件待补）；100 题做到 Q51（49 题过，5 题暂搁）；爬虫 C_01 跑通（QQ 音乐那条已放弃）；**正则表达式已完全掌握**；**`random` 除分布类外都知道作用、`math` 常用函数已掌握**（2026-12-02）；**turtle 开始学**（配二级 Python 备考）；**C 语言已学到 `L_11`**（独立仓库 `C_Code_Repository`）*
