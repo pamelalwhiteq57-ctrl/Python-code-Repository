@@ -1,0 +1,20 @@
+import turtle
+turtle.pencolor("purple")
+# for _ in range(4):
+#     turtle.forward(100)
+#     turtle.left(90)
+# turtle.penup()
+# turtle.goto(200, 200)
+# turtle.pendown()
+# turtle.goto(0, 0)
+# turtle.seth(90)
+# turtle.backward(150)
+# turtle.circle(-50)
+# turtle.done()
+turtle.fillcolor("green")
+turtle.begin_fill()
+for _ in range(4):
+    turtle.forward(100)
+    turtle.left(360 / 4)
+turtle.end_fill()
+turtle.done()

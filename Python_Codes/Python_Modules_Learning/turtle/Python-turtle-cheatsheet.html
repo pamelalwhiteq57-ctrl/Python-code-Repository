@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python turtle 函数速查表</title>
+<style>*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:28px 4vw 64px;background:#f6f8f4;color:#203e37;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}h1{font-size:clamp(28px,5vw,44px);margin:0}a{color:#126451}nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-block:1px solid #bbcdc0;padding:14px 0}section{margin-top:32px}small{color:#52695f}h2{margin:0 0 10px}article{display:grid;grid-template-columns:1fr 2.5fr 2.6fr;gap:16px;align-items:center;background:white;padding:13px;border-bottom:1px solid #d9e3d9}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#134c78}header pre{border-left:3px solid #58947b;padding:8px 16px;background:white}footer{margin-top:30px}@media(max-width:760px){article{grid-template-columns:1fr;gap:5px}}</style></head>
+<body><main id="top"><header><small>Python 3.14 · 标准库</small><h1>turtle 海龟绘图速查表</h1><p>每条示例单独阅读。先创建窗口 screen 和画笔 pen，再给该条用到的变量赋值；绘图代码写在 mainloop() 前面。</p><pre><code>import turtle
+
+screen = turtle.Screen()
+pen = turtle.Turtle()
+
+# 在此处加入绘图或事件代码
+
+screen.mainloop()</code></pre></header><nav aria-label="目录"><a href="#s0">移动与转向</a><a href="#s1">画笔、颜色与形状</a><a href="#s2">读取位置与修改画面</a><a href="#s3">窗口与海龟外观</a><a href="#s4">键盘、鼠标与动画</a></nav>
+<section id="s0"><small>起步</small><h2>移动与转向</h2><article><b>前进与后退</b><pre><code>pen.forward(d)
+pen.backward(d)</code></pre><span>d 是移动距离。两次移动都保留朝向；落笔时会留下线。常见简写为 fd、bk。</span></article>
+<article><b>左转与右转</b><pre><code>pen.left(angle)
+pen.right(angle)</code></pre><span>angle 是相对当前朝向转过的角度，默认以度计。转向时位置不变。</span></article>
+<article><b>指定朝向</b><pre><code>pen.setheading(angle)</code></pre><span>标准模式从正右方起算，逆时针增加。正右、正上、正左、正下分别对应 0、90、180、270 度。</span></article>
+<article><b>移到坐标</b><pre><code>pen.goto(x, y)</code></pre><span>默认原点在窗口中央，x 向右增大，y 向上增大。移动到目标点时保留原朝向。</span></article>
+<article><b>只改一个坐标</b><pre><code>pen.setx(x)
+pen.sety(y)</code></pre><span>分别只移动横坐标或纵坐标。落笔时路径可见。</span></article>
+<article><b>返回原点</b><pre><code>pen.home()</code></pre><span>回到原点并恢复初始朝向；如果只想换位置，先抬笔。</span></article>
+<article><b>seth() · 方向简写</b><pre><code>pen.seth(angle)</code></pre><span>与你练习里的 setheading(angle) 相同，angle 表示目标朝向。</span></article></section>
+<section id="s1"><small>常用</small><h2>画笔、颜色与形状</h2><article><b>抬笔与落笔</b><pre><code>pen.penup()
+pen.goto(x, y)
+pen.pendown()</code></pre><span>先抬笔再移动，可以跨过画布而不留下连线。</span></article>
+<article><b>线宽与颜色</b><pre><code>pen.pensize(w)
+pen.pencolor(color)</code></pre><span>w 表示线宽；color 可以是颜色名或十六进制颜色字符串。</span></article>
+<article><b>圆与圆弧</b><pre><code>pen.circle(r)
+pen.circle(r, angle)</code></pre><span>从圆周上的当前位置起笔。r 为正时圆心在海龟左侧，r 为负时在右侧。第二种写法用 angle 指定圆弧的圆心角。</span></article>
+<article><b>圆点</b><pre><code>pen.dot(diameter, color)</code></pre><span>在当前位置画实心点；diameter 是直径，海龟保持原位。</span></article>
+<article><b>填充封闭图形</b><pre><code>pen.fillcolor(color)
+pen.begin_fill()
+for _ in range(n):
+    pen.forward(d)
+    pen.left(360 / n)
+pen.end_fill()</code></pre><span>n 是边数（整数且至少为 3），d 是边长。绕一周共转 360 度，每次转 360 / n；结束时填色。</span></article>
+<article><b>速度与可见性</b><pre><code>pen.speed(v)
+pen.hideturtle()
+pen.showturtle()</code></pre><span>v 取整数 1～10 时越大越快，0 会跳过逐步绘制动画。后两行分别隐藏和显示海龟图标。</span></article>
+<article><b>color() · 线色与填色</b><pre><code>pen.color(outline, fill)</code></pre><span>outline 是线色，fill 是填色。只传一个颜色参数会同时设置两者。</span></article>
+<article><b>isdown() · 查看落笔状态</b><pre><code>drawing = pen.isdown()</code></pre><span>落笔时返回 True，此时移动会留下线。</span></article></section>
+<section id="s2"><small>常用</small><h2>读取位置与修改画面</h2><article><b>读取位置</b><pre><code>x, y = pen.position()
+a = pen.heading()</code></pre><span>取得当前位置和朝向。只需要一条坐标轴时可用 pen.xcor() 或 pen.ycor()。</span></article>
+<article><b>测距与瞄准</b><pre><code>dist = pen.distance(x, y)
+a = pen.towards(x, y)
+pen.setheading(a)</code></pre><span>dist 是到目标点的直线距离；towards 算出朝向目标所需的绝对角度，最后一行才实际转向。</span></article>
+<article><b>擦除与复位</b><pre><code>pen.clear()
+pen.reset()</code></pre><span>两种用法单独看：clear 擦除这只海龟的图画，保留位置与画笔设置；reset 还会让它回到起点并恢复默认设置。</span></article>
+<article><b>撤销</b><pre><code>pen.undo()</code></pre><span>撤销该海龟最近一次可撤销的操作。</span></article>
+<article><b>写文字</b><pre><code>pen.write(msg, align=align, font=(family, size, style))</code></pre><span>msg 是文字；align 取 left、center 或 right 对应的字符串。字体三元组依次是字体名、字号、样式。</span></article>
+<article><b>xcor() / ycor() · 分别读坐标</b><pre><code>x = pen.xcor()
+y = pen.ycor()</code></pre><span>读取海龟当前的横坐标和纵坐标。贪吃蛇可以用它们判断蛇头是否越界。</span></article></section>
+<section id="s3"><small>按需</small><h2>窗口与海龟外观</h2><article><b>窗口尺寸</b><pre><code>screen.setup(width, height)</code></pre><span>宽高用正整数时表示像素，用 0～1 之间的小数时表示屏幕宽高的比例。</span></article>
+<article><b>标题与背景</b><pre><code>screen.title(title)
+screen.bgcolor(color)</code></pre><span>title 是窗口标题，color 是画布背景颜色。</span></article>
+<article><b>海龟造型</b><pre><code>pen.shape(name)
+pen.shapesize(stretch_wid, stretch_len)</code></pre><span>name 可填 "turtle" 或 "square" 等内置造型；两个正数分别缩放图标的宽和长，适合表示蛇头或食物。</span></article>
+<article><b>保持窗口</b><pre><code>screen.mainloop()</code></pre><span>脚本最后调用一次，让窗口继续响应事件。也可在同一位置使用 turtle.done()。</span></article>
+<article><b>window_width() / window_height() · 查询窗口大小</b><pre><code>w = screen.window_width()
+h = screen.window_height()</code></pre><span>返回窗口当前的宽度和高度，单位是像素。</span></article>
+<article><b>exitonclick() · 点击关闭</b><pre><code>screen.exitonclick()</code></pre><span>画完后等待点击画布关闭窗口。适合用在静态绘图脚本末尾，替代 mainloop()。</span></article></section>
+<section id="s4"><small>进阶</small><h2>键盘、鼠标与动画</h2><article><b>键盘控制</b><pre><code>def turn():
+    pen.left(angle)
+
+screen.onkey(turn, key)
+screen.listen()</code></pre><span>key 是按键名字符串，如 "Left"。松开该键时调用 turn。注册时传函数名；若需按下时响应，改用 onkeypress。</span></article>
+<article><b>点击移动</b><pre><code>def move_to(x, y):
+    pen.goto(x, y)
+
+screen.onclick(move_to)</code></pre><span>点击画布后，窗口把点击位置的 x、y 自动传给函数。</span></article>
+<article><b>逐帧更新</b><pre><code>screen.tracer(0)
+
+def tick():
+    pen.forward(d)
+    screen.update()
+    screen.ontimer(tick, ms)
+
+tick()</code></pre><span>0 表示关闭自动刷新。每帧先移动，再刷新，最后约定 ms 毫秒后执行下一帧。把这段放在 mainloop() 前，窗口在两帧之间仍能接收按键。</span></article>
+<article><b>listen() · 接收键盘输入</b><pre><code>screen.listen()</code></pre><span>让绘图窗口获得键盘焦点。通常先绑定按键，再调用 listen()，这样方向键就能控制蛇头。</span></article>
+<article><b>onkeypress() / onkeyrelease() · 按下与松开</b><pre><code>screen.onkeypress(start_move, key)
+screen.onkeyrelease(stop_move, key)</code></pre><span>key 是键名，如 &quot;Up&quot;。start_move 和 stop_move 是已定义的无参函数。按下时调用前者，松开时调用后者。</span></article>
+<article><b>tracer() · 控制自动刷新</b><pre><code>screen.tracer(n, delay_ms)</code></pre><span>n 为 0 时关闭自动刷新；正整数 n 指定每隔多少次常规屏幕更新才实际显示。delay_ms 是绘图延迟（毫秒）。</span></article>
+<article><b>update() · 显示当前画面</b><pre><code>screen.update()</code></pre><span>手动刷新一次。比如在 tracer(0) 后，先移动蛇头和各节蛇身，再调用一次 update()，整条蛇的新位置就一起显示出来。</span></article>
+<article><b>ontimer() · 延时调用</b><pre><code>screen.ontimer(tick, ms)</code></pre><span>ms 毫秒后执行已定义的无参函数 tick 一次。要持续移动，可在 tick 末尾安排下一次调用。</span></article></section>
+<footer><a href="https://docs.python.org/zh-cn/3.14/library/turtle.html">Python 3.14 官方中文文档</a> · <a href="#top">返回顶部 ↑</a></footer></main></body></html>
