@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python time 时间速查表</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;max-width:1080px;padding:28px 4vw 64px;background:#f6f8f4;color:#203e37;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}h1{font-size:clamp(28px,5vw,44px);margin:0}a{color:#126451}nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-block:1px solid #bbcdc0;padding:14px 0}section{margin-top:38px}small{color:#52695f}h2{margin:0 0 10px}article{display:grid;grid-template-columns:1.1fr 2.5fr 3fr;gap:18px;align-items:center;background:white;padding:13px;border-bottom:1px solid #d9e3d9}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#134c78}code,b{overflow-wrap:anywhere}footer{margin-top:30px}@media(max-width:760px){article{grid-template-columns:1fr;gap:5px}}@media print{nav{display:none}article{break-inside:avoid}}</style><style>h2{font-size:21px;color:#126451}article{grid-template-columns:1fr 2.5fr 2.6fr}pre{min-width:0;font:14px/1.7 Consolas,monospace}.demo{padding:18px;background:white;border-left:4px solid #126451}section{scroll-margin:16px}@media(max-width:760px){article{grid-template-columns:1fr}}@media print{h2{break-after:avoid}.demo{break-inside:avoid}}</style></head><body>
+<main id="top"><header><small>PYTHON 3.14　／　标准库　 ·　12 个函数</small><h1>time 时间速查表</h1><p>先写 <code>import time</code>。按日常练习中的使用频率分组，每行可独立查阅。<br>n 表示等待秒数，x 表示秒级时间戳，t 表示结构化时间，s 表示字符串，fmt 表示格式模板。</p></header>
+<nav><a href="#s0">延时与计时</a><a href="#s1">显示日期与时间</a><a href="#s2">解析与转换</a><a href="#s3">专用时钟</a><a href="#s4">格式符</a><a href="#s5">时间字段</a><a href="#s6">转换示例</a></nav><section id="s0"><h2>01　高频 · 延时与计时</h2><article><b>暂停执行</b><pre>time.sleep(n)</pre><span>当前线程暂停 n 秒，n 可为非负小数。实际等待可能更久。返回 None。</span></article>
+<article><b>当前时间戳</b><pre>x = time.time()</pre><span>返回 float，单位为秒。从 1970-01-01 00:00:00 UTC 起算，通常不计闰秒。系统校时可能改变读数。</span></article>
+<article><b>读取计时器</b><pre>a = time.perf_counter()</pre><span>像看一眼一直在走的秒表。每次调用都返回当前读数（float，单位为秒），不会启动或归零。计时起点未指定，两次读数相减才得到耗时。</span></article>
+<article><b>测量耗时</b><pre>a = time.perf_counter()
+time.sleep(n)
+dt = time.perf_counter() - a</pre><span>dt 是经过的秒数（float），包含等待。把中间一行换成要测的代码即可。</span></article></section><section id="s1"><h2>02　常用 · 显示日期与时间</h2><article><b>当前本地时间</b><pre>t = time.localtime()</pre><span>按电脑的本地时区，把当前时刻拆成一张“时间信息表”。返回 <code>time.struct_time</code> 对象，记录调用那一刻的时间。想刷新就再调用一次。</span></article>
+<article><b>指定时刻</b><pre>t = time.localtime(x)</pre><span>x 是以秒为单位的时间戳（int 或 float）。省略 x 取当前时间，传入 0 则取时间戳的起点。在北京时间（UTC+8）下，<code>time.localtime(0)</code> 对应 1970 年 1 月 1 日 08:00:00。</span></article>
+<article><b>读取字段</b><pre>t = time.localtime(x)
+year = t.tm_year   # 同 t[0]
+hour = t.tm_hour   # 同 t[3]</pre><span>可按属性名或从 0 开始的索引取值。两个示例都返回整数。星期用 <code>t.tm_wday</code> 读取，周一为 0，周日为 6。<a href="#s5">查看全部九个字段</a></span></article>
+<article><b>格式化输出</b><pre>s = time.strftime(fmt, t)</pre><span>结构化时间 t → 字符串。省略 t 使用当前本地时间。fmt 的写法见格式符表。</span></article></section><section id="s2"><h2>03　按需 · 解析与转换</h2><article><b>解析字符串</b><pre>t = time.strptime(s, fmt)</pre><span>字符串 → struct_time。格式、分隔符或日期不合法会引发 ValueError。</span></article>
+<article><b>快速显示</b><pre>s = time.ctime(x)</pre><span>时间戳 → 本地时间字符串，格式固定。省略 x 取当前时间。</span></article>
+<article><b>还原时间戳</b><pre>x = time.mktime(t)</pre><span>本地 struct_time → float 秒。按系统本地时区解释，夏令时切换时可能有歧义。</span></article>
+<article><b>世界协调时</b><pre>u = time.gmtime(x)</pre><span>时间戳 → UTC 的 struct_time。省略 x 取当前时间。转回时间戳用 calendar.timegm(u)，需先 import calendar。</span></article></section><section id="s3"><h2>04　进阶 · 专用时钟</h2><article><b>超时判断</b><pre>end = time.monotonic() + n
+expired = time.monotonic() >= end</pre><span>在任务开始时算出截止点，在后续循环中检查第二行。时钟不会因系统校时倒退，读数单位为秒（float）。</span></article>
+<article><b>进程 CPU 耗时</b><pre>a = time.process_time()
+time.sleep(n)
+dt = time.process_time() - a</pre><span>返回进程消耗的 CPU 秒数（float）。睡眠本身不消耗 CPU，单线程示例中 dt 通常接近零。</span></article>
+<article><b>整数时间戳</b><pre>ns = time.time_ns()</pre><span>返回 int，单位为纳秒。1 秒等于 10⁹ 纳秒。单位为纳秒不代表时钟精度达到纳秒。</span></article></section><section id="s4"><h2>05　格式符</h2><article><b>日期</b><pre>%Y / %y / %m / %d</pre><span>四位年、两位年、月、日 → 2026 / 26 / 12 / 13</span></article>
+<article><b>时分秒</b><pre>%H / %M / %S</pre><span>24 小时制的时、分、秒 → 21 / 30 / 15</span></article>
+<article><b>12 小时制</b><pre>%I %p</pre><span>小时与上下午标记 → 09 PM（英文环境）</span></article>
+<article><b>星期</b><pre>%A / %w</pre><span>星期全称随语言环境变化。%w 用 0 表示周日，6 表示周六。</span></article>
+<article><b>年内序号</b><pre>%j</pre><span>一年中的第几天，范围 001～366。</span></article></section><section id="s5"><h2>06　struct_time 的九个字段</h2><article><b>年月日</b><pre>t.tm_year, t.tm_mon, t.tm_mday</pre><span>年、月、日。月份从 1 开始。</span></article>
+<article><b>时分秒</b><pre>t.tm_hour, t.tm_min, t.tm_sec</pre><span>小时、分钟、秒。小时范围为 0～23。</span></article>
+<article><b>星期与年内序号</b><pre>t.tm_wday, t.tm_yday</pre><span>周一为 0，周日为 6。年内序号从 1 开始。</span></article>
+<article><b>夏令时</b><pre>t.tm_isdst</pre><span>1 表示实行，0 表示未实行，-1 表示未知。</span></article></section><section id="s6"><h2>07　把日期字符串转成时间戳，再转回来</h2><p>本地时间的转换顺序为 <b>字符串 → 结构化时间 → 时间戳 → 结构化时间 → 字符串</b>。</p><pre class="demo">import time
+
+fmt = "%Y-%m-%d %H:%M:%S"
+s = "2026-12-13 21:30:15"
+t = time.strptime(s, fmt)    # 按模板读入日期
+x = time.mktime(t)           # 按本地时区换算成秒
+print(time.strftime(fmt, time.localtime(x)))
+# 2026-12-13 21:30:15</pre><p>记住两组易混项　<b>%m</b> 是月份，<b>%M</b> 是分钟。同一个周日，<b>t.tm_wday</b> 为 6，<b>%w</b> 输出 0。</p></section><footer><a href="#top">↑ 回到目录</a></footer></main></body></html>
