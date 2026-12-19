@@ -189,7 +189,7 @@ My Python code Repository\                 ← 仓库根（GitHub: Python-code-R
 | 已装第三方库 | `pygame-ce 2.5.8`、`requests 2.34.2`、`moviepy 1.0.3`（+ imageio / imageio-ffmpeg / numpy / pillow / tqdm / proglog / decorator）、`beautifulsoup4 4.15.0`（**没有 pandas / lxml / openpyxl，要用时问一句再装**；DrissionPage、mutagen、openpyxl、cryptography、pywin32 都已按我的要求彻底删除，别再装回来） |
 | 编辑器 | VSCode |
 | Git | 关联 GitHub（`Python-code-Repository`），`main` 分支，会自己 commit/push |
-| DSH | Web 版，`http://127.0.0.1:3080` |
+| DSH | Desktop 版 0.3.0-rc.2（历史会话和原工作区已验证正常） |
 | `PYTHONPYCACHEPREFIX` | `C:\Users\18510\AppData\Local\Python\pycache`（缓存不落在代码旁） |
 | 已知大文件 | `G_01_Runner\audio\music.wav` **12.5 MB**（已进 git，建议转 ogg） |
 | 网络 | **手机流量有限**，装库/下大文件前先问一句 |
